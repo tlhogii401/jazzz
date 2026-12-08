@@ -15,7 +15,7 @@ async function loadPublicEvents() {
         const { data: events, error } = await supabaseClient
             .from("events")
             .select("*")
-            .eq("status", "published")
+            .in("status", ["published", "completed"])
             .order("event_date", { ascending: true });
 
         if (error) throw error;
@@ -24,11 +24,19 @@ async function loadPublicEvents() {
 
         if (!events || events.length === 0) {
             eventContainer.textContent =
-                "There are currently no upcoming events. Please check back soon.";
+                "There are currently no events available. Please check back soon.";
             return;
         }
 
-        events.forEach(event => {
+        const upcomingEvents = events.filter(
+            event => event.status === "published"
+        );
+
+        const pastEvents = events.filter(
+            event => event.status === "completed"
+        );
+
+        function createEventCard(event) {
             const card = document.createElement("article");
             card.className = "event-card";
 
@@ -66,12 +74,21 @@ async function loadPublicEvents() {
                     .filter(Boolean)
                     .join(", ");
 
-            const price = document.createElement("p");
-            price.textContent = event.ticket_price !== null
-                ? "Tickets: R" + event.ticket_price
-                : "Ticket price to be announced";
+            details.append(title, date, time, venue);
 
-            details.append(title, date, time, venue, price);
+            if (event.status === "completed") {
+                const status = document.createElement("p");
+                status.className = "event-status completed";
+                status.textContent = "Event Completed";
+                details.appendChild(status);
+            } else {
+                const price = document.createElement("p");
+                price.textContent = event.ticket_price !== null
+                    ? "Tickets: R" + event.ticket_price
+                    : "Ticket price to be announced";
+
+                details.appendChild(price);
+            }
 
             if (event.description) {
                 const description = document.createElement("p");
@@ -79,18 +96,59 @@ async function loadPublicEvents() {
                 details.appendChild(description);
             }
 
-            const ticketLink = document.createElement("a");
-            ticketLink.href = WEBTICKETS_URL;
-            ticketLink.textContent = "Get Tickets";
-            ticketLink.className = "btn btn-primary";
-            ticketLink.target = "_blank";
-            ticketLink.rel = "noopener noreferrer";
+            if (event.status === "published") {
+                const ticketLink = document.createElement("a");
+                ticketLink.href = event.ticket_url || WEBTICKETS_URL;
+                ticketLink.textContent = "Get Tickets";
+                ticketLink.className = "btn btn-primary";
+                ticketLink.target = "_blank";
+                ticketLink.rel = "noopener noreferrer";
 
-            details.appendChild(ticketLink);
+                details.appendChild(ticketLink);
+            }
 
             card.appendChild(details);
-            eventContainer.appendChild(card);
-        });
+
+            return card;
+        }
+
+        function addEventSection(titleText, eventList, emptyMessage) {
+            const section = document.createElement("section");
+            section.className = "public-event-section";
+
+            const heading = document.createElement("h2");
+            heading.textContent = titleText;
+            section.appendChild(heading);
+
+            if (eventList.length === 0) {
+                const message = document.createElement("p");
+                message.textContent = emptyMessage;
+                section.appendChild(message);
+            } else {
+                const grid = document.createElement("div");
+                grid.className = "event-grid";
+
+                eventList.forEach(event => {
+                    grid.appendChild(createEventCard(event));
+                });
+
+                section.appendChild(grid);
+            }
+
+            eventContainer.appendChild(section);
+        }
+
+        addEventSection(
+            "Upcoming Events",
+            upcomingEvents,
+            "There are currently no upcoming events. Please check back soon."
+        );
+
+        addEventSection(
+            "Past Events",
+            pastEvents,
+            "Our past events will appear here."
+        );
 
     } catch (error) {
         console.error("Event loading error:", error);
