@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Jazz in the Garden</title>
+
+    <meta name="description"
+          content="Explore memorable moments, performances and experiences from Jazz in the Garden.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Jazz in the Garden">
+            </a>
+
+            <nav class="navbar" id="navbar">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="events.html">Events</a>
+                <a href="gallery.html" class="active">Gallery</a>
+                <a href="partners.html">Partners</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <a href="https://www.webtickets.co.za/v2/event.aspx?itemid=1602333288"
+               class="nav-ticket"
+               target="_blank"
+               rel="noopener noreferrer">
+                Get Tickets
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- GALLERY INTRODUCTION -->
+
+    <section class="gallery-page-intro">
+        <div class="container">
+
+            <span class="section-label">MOMENTS & MEMORIES</span>
+
+            <h1>Our Gallery</h1>
+
+            <p>
+                Experience the atmosphere, music and unforgettable moments
+                that make Jazz in the Garden special.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- GALLERY PHOTO GRID -->
+
+    <main class="gallery-page">
+        <div class="container">
+
+            <div class="gallery-grid">
+
+                <button class="gallery-item gallery-item--large"
+                        type="button"
+                        data-caption="Jazz in the Garden event">
+                    <img src="images/gallery/gallery1.jpg"
+                         alt="Jazz in the Garden event"
+                         loading="lazy">
+                </button>
+
+                <button class="gallery-item gallery-item--tall"
+                        type="button"
+                        data-caption="Live jazz performance">
+                    <img src="images/gallery/gallery2.jpg"
+                         alt="Live jazz performance"
+                         loading="lazy">
+                </button>
+
+                <button class="gallery-item"
+                        type="button"
+                        data-caption="Guests enjoying live jazz">
+                    <img src="images/gallery/gallery3.jpg"
+                         alt="Guests enjoying live jazz"
+                         loading="lazy">
+                </button>
+
+                <button class="gallery-item"
+                        type="button"
+                        data-caption="Jazz musicians performing">
+                    <img src="images/gallery/gallery4.jpg"
+                         alt="Jazz musicians performing"
+                         loading="lazy">
+                </button>
+
+                <button class="gallery-item gallery-item--wide"
+                        type="button"
+                        data-caption="Jazz in the Garden atmosphere">
+                    <img src="images/gallery/gallery5.jpg"
+                         alt="Jazz in the Garden atmosphere"
+                         loading="lazy">
+                </button>
+
+                <button class="gallery-item"
+                        type="button"
+                        data-caption="Outdoor jazz event">
+                    <img src="images/gallery/gallery6.jpg"
+                         alt="Outdoor jazz event"
+                         loading="lazy">
+                </button>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- IMAGE LIGHTBOX -->
+
+    <div class="gallery-lightbox"
+         id="gallery-lightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Enlarged gallery image"
+         aria-hidden="true">
+
+        <button class="gallery-lightbox-close"
+                id="gallery-lightbox-close"
+                type="button"
+                aria-label="Close image">
+            &times;
+        </button>
+
+        <img id="gallery-lightbox-image" src="" alt="">
+
+        <p class="gallery-lightbox-caption"
+           id="gallery-lightbox-caption"></p>
+
+    </div>
+
+
+    <!-- UPCOMING EVENT CTA -->
+
+    <section class="partners">
+        <div class="container partners-content">
+
+            <span class="section-label">BE PART OF THE EXPERIENCE</span>
+
+            <h2>Create Your Own Memories</h2>
+
+            <p>
+                Join us at our next Jazz in the Garden experience.
+            </p>
+
+            <a href="https://www.webtickets.co.za/v2/event.aspx?itemid=1602333288"
+               class="btn btn-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+                Get Tickets
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <img src="images/logo.png" alt="Jazz in the Garden">
+
+                    <p>
+                        Where music meets the garden.
+                        Experience soulful music, lifestyle and great company.
+                    </p>
+
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Explore</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="events.html">Events</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Get Involved</h3>
+                    <a href="events.html">Upcoming Events</a>
+                    <a href="https://www.webtickets.co.za/v2/event.aspx?itemid=1602333288"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Get Tickets
+                    </a>
+                    <a href="partners.html">Become a Partner</a>
+                    <a href="gallery.html">Event Gallery</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Get In Touch</h3>
+                    <p>Follow us on social media for event updates and announcements.</p>
+
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="year"></span>
+                    Jazz in the Garden. All Rights Reserved.
+                </p>
+
+                <a href="admin/login.html"
+                   aria-label="Administrator Login"
+                   title="Administrator Login"
+                   style="color: inherit; opacity: 0.65; font-size: 13px; text-decoration: none;">
+                    <i class="fas fa-lock"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="js/script.js"></script>
+    <script src="js/gallery.js"></script>
+
+</body>
+</html>

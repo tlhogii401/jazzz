@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Jazz in the Garden</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="dashboard-header">
+        <a href="../index.html" class="dashboard-brand">
+            <img src="../images/logo.png" alt="Jazz in the Garden Logo">
+            <div class="dashboard-brand-text">
+                <h1>Jazz in the Garden</h1>
+                <p>Administration Dashboard</p>
+            </div>
+        </a>
+
+        <button type="button" id="logout-button" class="logout-button">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+        </button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-welcome">
+            <div>
+                <span class="dashboard-eyebrow">EVENT MANAGEMENT</span>
+                <h2>Manage Events</h2>
+                <p>Add, update and manage your upcoming events.</p>
+            </div>
+            <div class="welcome-icon">
+                <i class="fas fa-calendar-days"></i>
+            </div>
+        </section>
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">EVENT DETAILS</span>
+                    <h2 id="event-form-title">Add New Event</h2>
+                </div>
+                <i class="fas fa-pen-to-square section-icon"></i>
+            </div>
+
+            <form id="event-form">
+
+                <input type="hidden" id="event-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="event-title">Event Title</label>
+                        <input type="text" id="event-title" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-slug">Event Slug</label>
+                        <input type="text" id="event-slug" required>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="event-description">Description</label>
+                        <textarea id="event-description" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-date">Event Date</label>
+                        <input type="date" id="event-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="start-time">Start Time</label>
+                        <input type="time" id="start-time">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="end-time">End Time</label>
+                        <input type="time" id="end-time">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-venue">Venue</label>
+                        <input type="text" id="event-venue">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-address">Address</label>
+                        <input type="text" id="event-address">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ticket-price">Ticket Price (R)</label>
+                        <input type="number" id="ticket-price" min="0" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ticket-url">External Ticket Link</label>
+                        <input type="url" id="ticket-url" placeholder="https://">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-poster">Event Poster</label>
+                        <input type="file" id="event-poster" accept="image/*">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-status">Event Status</label>
+                        <select id="event-status">
+                            <option value="draft">Draft</option>
+                            <option value="published">Published</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group checkbox-group full-width">
+                        <label for="event-featured">
+                            <input type="checkbox" id="event-featured">
+                            Feature this event
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="save-event-button">
+                        <i class="fas fa-save"></i>
+                        Save Event
+                    </button>
+
+                    <button type="button" id="cancel-edit-button" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+
+                <p id="event-message" role="alert"></p>
+
+            </form>
+
+        </section>
+
+        <section class="admin-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR EVENTS</span>
+                    <h2>Existing Events</h2>
+                </div>
+                <i class="fas fa-calendar-check section-icon"></i>
+            </div>
+
+            <div id="events-list">
+                Loading events...
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            <p>Jazz in the Garden <span>&copy;</span> <span id="year"></span></p>
+            <p>Administration Dashboard</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase.js"></script>
+    <script src="../js/dashboard.js"></script>
+
+</body>
+</html>

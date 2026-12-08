@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Us | Jazz in the Garden</title>
+
+    <meta name="description"
+          content="Get in touch with Jazz in the Garden for event enquiries, partnerships and general information.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <img src="images/logo.png" alt="Jazz in the Garden">
+            </a>
+
+            <nav class="navbar" id="navbar">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="events.html">Events</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="partners.html">Partners</a>
+                <a href="contact.html" class="active">Contact</a>
+            </nav>
+
+            <a href="https://www.webtickets.co.za/v2/event.aspx?itemid=1602333288"
+               class="nav-ticket"
+               target="_blank"
+               rel="noopener noreferrer">
+                Get Tickets
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- PAGE HERO -->
+
+    <section class="page-hero">
+        <div class="container">
+
+            <span class="section-label">LET'S CONNECT</span>
+
+            <h1>Contact Us</h1>
+
+            <p>
+                Have a question or enquiry? We'd love to hear from you.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section class="section-padding">
+        <div class="container">
+
+            <div class="section-heading">
+                <span class="section-label">GET IN TOUCH</span>
+                <h2>We'd Love to Hear From You</h2>
+                <p>
+                    Contact us for event enquiries, partnerships,
+                    collaborations and general information.
+                </p>
+            </div>
+
+            <div class="contact-grid">
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="contact-info">
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+
+                        <div>
+                            <h3>Email Us</h3>
+                            <p>Send us an email for general enquiries.</p>
+                            <a href="mailto:tlhogii659@gmail.com">
+                                Email Jazz in the Garden
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+
+                        <div>
+                            <h3>Call Us</h3>
+                            <p>Speak to us about your enquiry.</p>
+                            <p>Contact number coming soon.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-location-dot"></i>
+                        </div>
+
+                        <div>
+                            <h3>Event Location</h3>
+                            <p>
+                                Event venue details will be shared
+                                with the relevant event announcement.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-info-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-share-nodes"></i>
+                        </div>
+
+                        <div>
+                            <h3>Follow Us</h3>
+                            <p>Stay connected for event news and announcements.</p>
+
+                            <div class="social-links">
+                                <a href="#" aria-label="Facebook">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+
+                                <a href="#" aria-label="Instagram">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- CONTACT FORM -->
+
+                <div class="contact-form-wrapper">
+
+                    <h3>Send Us a Message</h3>
+
+                    <form class="contact-form" id="contact-form">
+
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text"
+                                   id="name"
+                                   name="name"
+                                   placeholder="Enter your full name"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Enter your email address"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text"
+                                   id="subject"
+                                   name="subject"
+                                   placeholder="Enter your subject"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message"
+                                      name="message"
+                                      rows="6"
+                                      placeholder="Write your message here..."
+                                      required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Send Message
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+
+                        <p id="form-message" aria-live="polite"></p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- EVENT CTA -->
+
+    <section class="partners">
+        <div class="container partners-content">
+
+            <span class="section-label">JOIN THE EXPERIENCE</span>
+
+            <h2>See You in the Garden</h2>
+
+            <p>
+                Discover our upcoming events and be part of
+                the Jazz in the Garden experience.
+            </p>
+
+            <a href="https://www.webtickets.co.za/v2/event.aspx?itemid=1602333288"
+               class="btn btn-primary"
+               target="_blank"
+               rel="noopener noreferrer">
+                Get Tickets
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div class="footer-brand">
+                    <img src="images/logo.png" alt="Jazz in the Garden">
+
+                    <p>
+                        Where music meets the garden.
+                        Experience soulful music, lifestyle and great company.
+                    </p>
+
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Explore</h3>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="events.html">Events</a>
+                    <a href="gallery.html">Gallery</a>
+                    <a href="partners.html">Partners</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+
+                <div class="footer-links">
+                    <h3>Get Involved</h3>
+                    <a href="events.html">Upcoming Events</a>
+                    <a href="https://www.webtickets.co.za/v2/event.aspx?itemid=1602333288"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Get Tickets
+                    </a>
+                    <a href="partners.html">Become a Partner</a>
+                    <a href="gallery.html">Event Gallery</a>
+                </div>
+
+                <div class="footer-contact">
+                    <h3>Get In Touch</h3>
+                    <p>Follow us on social media for event updates and announcements.</p>
+
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="year"></span>
+                    Jazz in the Garden. All Rights Reserved.
+                </p>
+
+                <a href="admin/login.html"
+                   aria-label="Administrator Login"
+                   title="Administrator Login"
+                   style="color: inherit; opacity: 0.65; font-size: 13px; text-decoration: none;">
+                    <i class="fas fa-lock"></i>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
