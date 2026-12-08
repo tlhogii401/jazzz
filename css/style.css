@@ -1479,13 +1479,13 @@ p {
     }
 
 }
-
-/* EVENT POSTER - DISPLAY FULL IMAGE */
+/* EVENT POSTER - MEDIUM SIZE */
 
 .event-card .event-image {
+    width: min(100%, 420px);
     height: auto;
-    aspect-ratio: auto;
-    overflow: visible;
+    margin: 0 auto;
+    overflow: hidden;
 }
 
 .event-card .event-image img,
@@ -1493,7 +1493,8 @@ p {
     display: block;
     width: 100%;
     height: auto;
-    max-height: none;
+    max-height: 420px;
     object-fit: contain;
     object-position: center;
+    margin: 0 auto;
 }
