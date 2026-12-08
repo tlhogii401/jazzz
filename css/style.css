@@ -1479,3 +1479,21 @@ p {
     }
 
 }
+
+/* EVENT POSTER - DISPLAY FULL IMAGE */
+
+.event-card .event-image {
+    height: auto;
+    aspect-ratio: auto;
+    overflow: visible;
+}
+
+.event-card .event-image img,
+.event-card img.event-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+}
